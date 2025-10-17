@@ -1,0 +1,19 @@
+# Misc
+.DS_Store
+.cache
+
+# IDE
+.idea
+*.iml
+
+# Python
+*.pyc
+*.pyo
+*.egg-info
+build
+dist
+.pytest_cache
+
+# nanogen files
+example/_site
+nanogen.log

@@ -123,21 +123,6 @@ class Blog(object):
         """
         logger.log.debug('Processing posts...')
 
-        for post in self.posts:
-            logger.log.debug('Rendering template for post %s', post.path)
-            template = self.jinja_env.get_template('post.html')
-            html = template.render(site=self.config['site'], post=post)
-
-            logger.log.debug('Writing post to disk: %s', post)
-            post_dir = os.path.dirname(post.permapath)
-            if not os.path.isdir(post_dir):
-                logger.log.debug('Creating post directory %s', post_dir)
-                subprocess.call(['mkdir', '-p', post_dir])
-
-            logger.log.debug('Writing post to %s', post.permapath)
-            with open(post.permapath, 'w') as pout:
-                pout.write(html)
-
     def generate_index_page(self):
         """
         Generate the index page of posts.

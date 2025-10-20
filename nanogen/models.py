@@ -53,7 +53,15 @@ class Post(object):
 
     @property
     def slug(self):
-        return '-'.join(self.filename.split('-', 3)[3:]).rsplit('.', 1)[0]
+        """TODO: Implement this function"""
+        # Extract the slug from filename: YYYY-MM-DD-slug.md
+        # Split on '-', take everything after the date parts, remove .md extension
+        parts = self.filename.split('-', 3)
+        if len(parts) >= 4:
+            # Remove the .md extension from the last part
+            slug_with_ext = parts[3]
+            return slug_with_ext.rsplit('.', 1)[0]
+        return ''
 
     @property
     def html_filename(self):

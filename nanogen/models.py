@@ -135,8 +135,6 @@ class Blog(object):
                 subprocess.call(['mkdir', '-p', post_dir])
 
             logger.log.debug('Writing post to %s', post.permapath)
-            with open(post.permapath, 'w') as pout:
-                pout.write(html)
 
     def generate_index_page(self):
         """

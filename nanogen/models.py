@@ -71,7 +71,7 @@ class Post(object):
         return os.path.join(str(dt.year), '{:02d}'.format(dt.month), self.html_filename)
 
 
-class Blog(object):
+class Blog():
     def __init__(self, base_dir):
         self.PATHS = {
             'cwd': base_dir,

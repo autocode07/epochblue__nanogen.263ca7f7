@@ -121,20 +121,26 @@ class Blog(object):
 
         :return: None
         """
-        logger.log.debug('Processing posts...')
-
+        logger.log.debug('Writing post pages...')
+    
         for post in self.posts:
-            logger.log.debug('Rendering template for post %s', post.path)
-            template = self.jinja_env.get_template('post.html')
-            html = template.render(site=self.config['site'], post=post)
-
-            logger.log.debug('Writing post to disk: %s', post)
+            # Ensure the directory structure exists
             post_dir = os.path.dirname(post.permapath)
-            if not os.path.isdir(post_dir):
-                logger.log.debug('Creating post directory %s', post_dir)
-                subprocess.call(['mkdir', '-p', post_dir])
-
-            logger.log.debug('Writing post to %s', post.permapath)
+            if not os.path.exists(post_dir):
+                os.makedirs(post_dir)
+        
+            # Render the post using a template
+            logger.log.debug('Rendering %s', post.html_filename)
+            try:
+                template = self.jinja_env.get_template('post.html')
+            except jinja2.TemplateNotFound:
+                logger.log.debug('Unable to locate template for post.html, skipping...')
+                continue
+            
+            html = template.render(site=self.config['site'], post=post)
+        
+            # Write the rendered HTML to disk
+            logger.log.debug('Writing page to disk: %s', post.permapath)
             with open(post.permapath, 'w') as pout:
                 pout.write(html)
 

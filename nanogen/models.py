@@ -197,7 +197,7 @@ class Blog(object):
         :return: None
         """
         for d in (self.PATHS['posts'], self.PATHS['layout'], self.PATHS['drafts']):
-            logger.log.debug('Creating directory %s' % d)
+            logger.log.debug(d % 'Creating directory %s')
             if not os.path.isdir(d):
                 subprocess.call(['mkdir', d])
 

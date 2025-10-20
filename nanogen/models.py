@@ -176,20 +176,6 @@ class Blog(object):
             with open(filepath, 'w') as pout:
                 pout.write(html)
 
-    def copy_static_files(self):
-        """
-        Copy static files into the _sites directory.
-
-        :return: None
-        """
-        layout_static = os.path.join(self.PATHS['layout'], 'static')
-        site_static = os.path.join(self.PATHS['site'], 'static')
-
-        if os.path.isdir(os.path.join(site_static)):
-            shutil.rmtree(site_static)
-
-        shutil.copytree(layout_static, site_static)
-
     def init(self):
         """
         Initialize the current directory for a nanogen-based site.

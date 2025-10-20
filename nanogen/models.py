@@ -221,14 +221,8 @@ class Blog(object):
 
         :return: None
         """
-        if not os.path.isdir(self.PATHS['site']):
-            logger.log.debug('Creating site directory...')
-            subprocess.call(['mkdir', self.PATHS['site']])
-
-        self.generate_posts()
-        self.generate_index_page()
-        self.generate_feeds()
-        self.copy_static_files()
+        """TODO: Implement this function"""
+        pass
 
     def clean(self):
         """

@@ -165,7 +165,7 @@ class Blog(object):
             filepath = os.path.join(self.PATHS['site'], feed)
 
             try:
-                template = self.jinja_env.get_template(feed)
+                pass
             except jinja2.TemplateNotFound:
                 logger.log.debug('Unable to locate template for %s, skipping...', feed)
                 continue

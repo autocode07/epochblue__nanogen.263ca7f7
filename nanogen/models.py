@@ -105,15 +105,8 @@ class Blog(object):
         :return: A list of found posts
         :rtype: list
         """
-        if not os.path.isdir(self.PATHS['posts']):
-            # There are no posts yet, so let's get outta here
-            return []
-
-        ls = os.listdir(self.PATHS['posts'])
-        post_path = lambda path: os.path.join(self.PATHS['posts'], path)
-        return [Post(self.PATHS['site'], post_path(p))
-                for p in ls
-                if utils.is_valid_post_file(p)]
+        """TODO: Implement this function"""
+        pass
 
     def generate_posts(self):
         """

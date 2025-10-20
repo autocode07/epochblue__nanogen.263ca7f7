@@ -48,8 +48,8 @@ class Post(object):
 
     @property
     def pub_date(self):
-        year, month, day = map(int, self.filename.split('-', 3)[:3])
-        return datetime.datetime(year=year, month=month, day=day)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def slug(self):

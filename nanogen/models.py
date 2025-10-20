@@ -61,9 +61,8 @@ class Post(object):
 
     @property
     def permapath(self):
-        dt = self.pub_date
-        return os.path.join(self.base_path, str(dt.year),
-                            '{:02d}'.format(dt.month), self.html_filename)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def permalink(self):
